@@ -12,7 +12,7 @@
     bottom: calc(100% + 2rem);
     left: 75%;
     white-space: nowrap;
-    font-family: "Gloria Hallelujah", cursive;
+    font-family: 'Gloria Hallelujah', cursive;
     font-size: 0.75rem;
     opacity: 0;
     transition: opacity 0.26s ease-out;
@@ -35,47 +35,51 @@
     /* transform-style: preserve-3d; */
     perspective: 1200px;
   }
-  [data-device=false] {
+  [data-device='false'] {
     section:hover article {
       transition: transform 0s;
       animation: set backwards 0.2s;
       transform: rotate(calc(var(--x, 0) * (var(--rotation) * 1deg)))
-      rotateY(calc(var(--x, 0) * (var(--rotation-y) * 1deg)))
-      rotateX(calc(var(--y, 0) * (var(--rotation-x) * 1deg)));  
+        rotateY(calc(var(--x, 0) * (var(--rotation-y) * 1deg)))
+        rotateX(calc(var(--y, 0) * (var(--rotation-x) * 1deg)));
     }
     section:hover .rings .ring {
       transition: transform 0s;
       animation: set-translate backwards 0.2s;
       translate: calc(var(--x, 0) * (var(--index) * (var(--distance, 2) * -1rem)))
-      calc(var(--y, 0) * (var(--index) * (var(--distance, 2) * 1rem)));
+        calc(var(--y, 0) * (var(--index) * (var(--distance, 2) * 1rem)));
     }
   }
 
-  [data-device=true] {
-    &[data-rings=false] {
+  [data-device='true'] {
+    &[data-rings='false'] {
       section article {
         transform: rotate(calc(var(--x, 0) * (var(--rotation) * 1deg)))
-        rotateY(calc(var(--x, 0) * (var(--rotation-y) * 1deg)))
-        rotateX(calc(var(--y, 0) * (var(--rotation-x) * 1deg)));  
+          rotateY(calc(var(--x, 0) * (var(--rotation-y) * 1deg)))
+          rotateX(calc(var(--y, 0) * (var(--rotation-x) * 1deg)));
       }
       section .rings .ring {
-        translate: calc(var(--x, 0) * (var(--index) * (var(--distance, 2) * -1rem)))
-        calc(var(--y, 0) * (var(--index) * (var(--distance, 2) * 1rem)));
+        translate: calc(
+            var(--x, 0) * (var(--index) * (var(--distance, 2) * -1rem))
+          )
+          calc(var(--y, 0) * (var(--index) * (var(--distance, 2) * 1rem)));
       }
     }
-    &[data-rings=true] {
+    &[data-rings='true'] {
       section article {
-        transform: rotate(calc(var(--x, 0) * (var(--rotation) * .1deg)))
-        rotateY(calc(var(--x, 0) * (var(--rotation-y) * .1deg)))
-        rotateX(calc(var(--y, 0) * (var(--rotation-x) * .1deg)));  
+        transform: rotate(calc(var(--x, 0) * (var(--rotation) * 0.1deg)))
+          rotateY(calc(var(--x, 0) * (var(--rotation-y) * 0.1deg)))
+          rotateX(calc(var(--y, 0) * (var(--rotation-x) * 0.1deg)));
       }
       section .rings .ring {
-        translate: calc(var(--x, 0) * (var(--index) * (var(--distance, 2) * -0.5rem)))
-        calc(var(--y, 0) * (var(--index) * (var(--distance, 2) * 0.5rem)));
+        translate: calc(
+            var(--x, 0) * (var(--index) * (var(--distance, 2) * -0.5rem))
+          )
+          calc(var(--y, 0) * (var(--index) * (var(--distance, 2) * 0.5rem)));
       }
     }
   }
-  
+
   article {
     transform-style: preserve-3d;
     transition: transform 0.2s;
@@ -84,7 +88,7 @@
     0% {
       transform: rotate(0deg) rotateY(0deg) rotateX(0deg);
     }
-  }  
+  }
 
   .rings .ring {
     translate: 0 0;
@@ -106,12 +110,12 @@
     --distance: 2;
     --bg: light-dark(#fff, #000);
     --border: light-dark(hsl(0 0% 25%), hsl(0 0% 45%));
-    --ring-bg: light-dark(#000,hsl(0 0% 60%));
+    --ring-bg: light-dark(#000, hsl(0 0% 60%));
     --ring-dot: light-dark(hsl(0 0% 80%), hsl(0 0% 40%));
     --ring-border: light-dark(hsl(0 0% 25%), hsl(0 0% 25%));
   }
   section label {
-    font-family: "Share Tech Mono", monospace;
+    font-family: 'Share Tech Mono', monospace;
     padding: 1rem;
     position: absolute;
     top: 100%;
@@ -128,7 +132,7 @@
     aspect-ratio: 1;
     border-radius: 12px;
     touch-action: none;
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -136,7 +140,11 @@
       border-radius: 12px;
       inset: 0;
       transform: translate3d(0, 0, 0vmin);
-      background: repeating-linear-gradient(45deg, hotpink 0 1px, transparent 1px 8px);
+      background: repeating-linear-gradient(
+        45deg,
+        hotpink 0 1px,
+        transparent 1px 8px
+      );
       opacity: 0;
       transition: opacity 0.26s ease-out;
     }
@@ -152,8 +160,8 @@
   .value {
     position: absolute;
     display: flex;
-    font-size: .875rem;
-    font-family: "Share Tech Mono", monospace;
+    font-size: 0.875rem;
+    font-family: 'Share Tech Mono', monospace;
     align-items: center;
     line-height: 1;
     gap: 0.25rem;
@@ -184,7 +192,7 @@
     translate: 50% 0;
     clip-path: inset(0 50% 0 0);
     overflow: hidden;
-    
+
     .ring {
       position: absolute;
       inset: -2px;
@@ -194,10 +202,12 @@
   }
   .rings,
   .rings .ring {
-    background: radial-gradient(var(--ring-bg) 0 1px, var(--ring-dot) 1px 100%) 0 0 / 4px 4px;
+    background: radial-gradient(var(--ring-bg) 0 1px, var(--ring-dot) 1px 100%) 0
+      0 / 4px 4px;
   }
   .ring:last-of-type {
-    background: radial-gradient(var(--ring-dot) 0 1px, var(--ring-bg) 1px 100%) 0 0 / 4px 4px;
+    background: radial-gradient(var(--ring-dot) 0 1px, var(--ring-bg) 1px 100%) 0
+      0 / 4px 4px;
   }
 }
 
@@ -255,8 +265,9 @@
     display: grid;
     place-items: center;
     min-height: 100dvh;
-    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
-      Helvetica, Arial, sans-serif, system-ui;
+    font-family:
+      'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue', Helvetica,
+      Arial, sans-serif, system-ui;
   }
 
   body::before {
@@ -266,11 +277,8 @@
     height: 100vh;
     width: 100vw;
     position: fixed;
-    background: linear-gradient(
-          90deg,
-          var(--line) 1px,
-          transparent 1px var(--size)
-        )
+    background:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size))
         calc(var(--size) * 0.36) 50% / var(--size) var(--size),
       linear-gradient(var(--line) 1px, transparent 1px var(--size)) 0%
         calc(var(--size) * 0.32) / var(--size) var(--size);
