@@ -103,10 +103,8 @@ document.querySelector(tweakClass).addEventListener('dblclick', () => {
   });
 });
 
-// parallax stuff
 const section = document.querySelector('section');
 const debug = document.querySelector('.debug span');
-// Throttle pointer events with RAF
 let pointerRafId = null;
 section.addEventListener('pointermove', event => {
   if (config.device) return;
